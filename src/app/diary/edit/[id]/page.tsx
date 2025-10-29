@@ -8,7 +8,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { 
   BrainCircuit, Loader2, Save, Trash2, Image as ImageIcon, X,
-  Smile, Frown, Meh, Sparkles, Cloudy, Sun, Zap, Snowflake, CloudRain
+  Smile, Frown, Meh, Sparkles, Cloudy, Sun, Zap, Snowflake, CloudRain,
+  Wand2
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -16,7 +17,7 @@ import Image from 'next/image';
 import { useDiaryStore, useSyncDiaryStore } from '@/hooks/use-diary-store';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
@@ -31,7 +32,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
-import { getWritingPromptAction } from '@/app/actions';
+import { getWritingPromptAction, generateImageAction } from '@/app/actions';
 import { cn } from '@/lib/utils';
 import { DiaryEntry } from '@/lib/types';
 
@@ -82,6 +83,7 @@ export default function EditEntryPage() {
   const [isSaving, startSaveTransition] = useTransition();
   const [isDeleting, startDeleteTransition] = useTransition();
   const [isGeneratingPrompt, startPromptGeneration] = useTransition();
+  const [isGeneratingImage, startImageGeneration] = useTransition();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -171,6 +173,35 @@ export default function EditEntryPage() {
             toast({
                 variant: 'destructive',
                 title: 'Error',
+                description: result.error,
+            });
+        }
+    });
+  };
+
+  const handleGenerateImage = () => {
+    const title = form.getValues('title');
+    if (!title) {
+        toast({
+            variant: 'destructive',
+            title: 'Title is required',
+            description: 'Please add a title to your entry before generating an image.',
+        });
+        return;
+    }
+    startImageGeneration(async () => {
+        const result = await generateImageAction(title);
+
+        if ('imageUrl' in result && result.imageUrl) {
+            form.setValue('imageUrl', result.imageUrl, { shouldValidate: true });
+            toast({
+                title: 'Image generated!',
+                description: 'A new image has been generated for your entry.',
+            });
+        } else if ('error' in result) {
+            toast({
+                variant: 'destructive',
+                title: 'Image Generation Error',
                 description: result.error,
             });
         }
@@ -268,41 +299,66 @@ export default function EditEntryPage() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Image</FormLabel>
-                    <FormControl>
-                      <div>
-                        <Input
-                          id="image-upload"
-                          type="file"
-                          accept="image/*"
-                          onChange={handleImageUpload}
-                          className="hidden"
-                        />
-                        <label
-                          htmlFor="image-upload"
-                          className="cursor-pointer flex items-center justify-center w-full h-32 border-2 border-dashed border-muted-foreground/30 rounded-md hover:bg-muted/50"
-                        >
-                          {field.value ? (
-                            <div className="relative w-full h-full">
-                               <Image src={field.value} alt="Uploaded image" layout="fill" objectFit="contain" className="rounded-md" />
-                               <Button
-                                 type="button"
-                                 variant="ghost"
-                                 size="icon"
-                                 className="absolute top-1 right-1 h-6 w-6 bg-black/50 hover:bg-black/75"
-                                 onClick={() => form.setValue('imageUrl', '')}
-                               >
-                                 <X className="h-4 w-4 text-white" />
-                               </Button>
+                     <div className="space-y-4">
+                        <FormControl>
+                          <div>
+                            <Input
+                              id="image-upload"
+                              type="file"
+                              accept="image/*"
+                              onChange={handleImageUpload}
+                              className="hidden"
+                            />
+                            <div className="relative group/image">
+                                <label
+                                htmlFor="image-upload"
+                                className={cn(
+                                    "cursor-pointer flex items-center justify-center w-full aspect-video border-2 border-dashed border-muted-foreground/30 rounded-md hover:bg-muted/50 transition-colors",
+                                    field.value && "border-solid"
+                                )}
+                                >
+                                {field.value ? (
+                                    <div className="relative w-full h-full">
+                                    <Image src={field.value} alt="Entry image" layout="fill" objectFit="contain" className="rounded-md" />
+                                    </div>
+                                ) : (
+                                    isGeneratingImage ? (
+                                        <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                                            <Loader2 className="h-8 w-8 animate-spin" />
+                                            <p>Generating your image...</p>
+                                        </div>
+                                    ) : (
+                                        <div className="text-center text-muted-foreground">
+                                            <ImageIcon className="mx-auto h-8 w-8" />
+                                            <p className="text-sm mt-1">Click to upload an image</p>
+                                        </div>
+                                    )
+                                )}
+                                </label>
+                                {field.value && !isGeneratingImage && (
+                                    <Button
+                                        type="button"
+                                        variant="ghost"
+                                        size="icon"
+                                        className="absolute top-2 right-2 h-8 w-8 bg-black/50 hover:bg-black/75 opacity-0 group-hover/image:opacity-100 transition-opacity"
+                                        onClick={() => form.setValue('imageUrl', '')}
+                                    >
+                                        <X className="h-5 w-5 text-white" />
+                                    </Button>
+                                )}
                             </div>
-                          ) : (
-                            <div className="text-center text-muted-foreground">
-                              <ImageIcon className="mx-auto h-8 w-8" />
-                              <p className="text-sm mt-1">Click to upload an image</p>
-                            </div>
-                          )}
-                        </label>
-                      </div>
-                    </FormControl>
+                          </div>
+                        </FormControl>
+                         <div className="flex items-center gap-4">
+                            <Button type="button" variant="outline" onClick={handleGenerateImage} disabled={isGeneratingImage}>
+                                {isGeneratingImage ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Wand2 className="mr-2 h-4 w-4" />}
+                                Generate Image
+                            </Button>
+                            <FormDescription>
+                                Use AI to generate an image based on your entry's title.
+                            </FormDescription>
+                         </div>
+                    </div>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -378,5 +434,3 @@ export default function EditEntryPage() {
     </div>
   );
 }
-
-    

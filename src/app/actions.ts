@@ -1,6 +1,7 @@
 "use server";
 
 import { generateWritingPrompt } from "@/ai/flows/generate-writing-prompt";
+import { generateEntryImage } from "@/ai/flows/generate-entry-image";
 
 export async function getWritingPromptAction(
   pastEntries: string
@@ -25,4 +26,18 @@ export async function getWritingPromptAction(
     console.error(e);
     return { error: "Failed to generate writing prompt." };
   }
+}
+
+
+export async function generateImageAction(title: string): Promise<{ imageUrl: string } | { error: string }> {
+    if (!title) {
+        return { error: 'An entry title is required to generate an image.' };
+    }
+    try {
+        const result = await generateEntryImage({ title });
+        return result;
+    } catch (e) {
+        console.error(e);
+        return { error: "Failed to generate an image. Please try again." };
+    }
 }
