@@ -32,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className="scroll-smooth">
       <body className={cn("font-body antialiased", lora.variable, inter.variable, "min-h-screen bg-background")}>
         <ThemeProvider>
           <FirebaseClientProvider>
