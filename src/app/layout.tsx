@@ -9,6 +9,9 @@ import { Lora, Inter } from 'next/font/google';
 export const metadata: Metadata = {
   title: 'Core Diary',
   description: 'A personal space for your thoughts and memories.',
+  icons: {
+    icon: '/favicon.svg',
+  },
 };
 
 const lora = Lora({
