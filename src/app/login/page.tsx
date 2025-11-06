@@ -90,7 +90,7 @@ export default function LoginPage() {
           <div className="mx-auto bg-primary text-primary-foreground rounded-full p-4 w-fit mb-4">
             <Feather className="h-8 w-8" />
           </div>
-          <CardTitle className="text-3xl font-headline">Core Diary</CardTitle>
+          <CardTitle className="text-3xl font-headline">Personal Diary</CardTitle>
           <CardDescription>
             Enter your credentials to access your journal.
           </CardDescription>

@@ -83,7 +83,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
       <div className="p-4 border-b h-16 flex items-center">
         <Link href="/diary" className="flex items-center gap-2 text-xl font-bold font-headline" onClick={handleLinkClick}>
             <Feather className="h-6 w-6 text-primary"/>
-            Core Diary
+            Personal Diary
         </Link>
       </div>
       <nav className="flex-1 p-4 space-y-4 overflow-y-auto">
@@ -165,7 +165,7 @@ function LoadingScreen() {
         <div className="flex h-screen w-full flex-col items-center justify-center bg-background">
             <div className="flex items-center gap-4 text-2xl font-headline font-bold text-primary">
                 <Feather className="h-10 w-10 animate-pulse" />
-                <span className="animate-pulse">Core Diary</span>
+                <span className="animate-pulse">Personal Diary</span>
             </div>
             <p className="text-muted-foreground mt-2 animate-pulse">Loading your journal...</p>
         </div>
@@ -211,7 +211,7 @@ export default function DiaryLayout({
           </Sheet>
           <Link href="/diary" className="flex items-center gap-2 text-lg font-bold font-headline">
             <Feather className="h-6 w-6 text-primary"/>
-            Core Diary
+            Personal Diary
           </Link>
         </header>
         <main id="main-content" className="flex-1 overflow-auto p-4 md:p-6 lg:p-8">

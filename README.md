@@ -1,9 +1,9 @@
-# Core Diary
+# Personal Diary
 
-Core Diary is a modern, secure, and private digital journal built to provide a clean and focused writing experience. It's a place for your thoughts, memories, and daily reflections, with AI-powered writing prompts to help you get started when you're feeling stuck.
+Personal Diary is a modern, secure, and private digital journal built to provide a clean and focused writing experience. It's a place for your thoughts, memories, and daily reflections, with AI-powered writing prompts to help you get started when you're feeling stuck.
 
 <!-- You can add a screenshot of your application here! -->
-<!-- ![Core Diary Screenshot](link_to_your_screenshot.png) -->
+<!-- ![Personal Diary Screenshot](link_to_your_screenshot.png) -->
 
 ---
 

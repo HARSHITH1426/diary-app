@@ -7,7 +7,7 @@ import { ThemeProvider } from '@/hooks/use-theme';
 import { Lora, Inter } from 'next/font/google';
 
 export const metadata: Metadata = {
-  title: 'Core Diary',
+  title: 'Personal Diary',
   description: 'A personal space for your thoughts and memories.',
   icons: {
     icon: '/favicon.svg',

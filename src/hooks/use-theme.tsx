@@ -1,3 +1,4 @@
+
 "use client";
 
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
@@ -14,7 +15,7 @@ const ThemeProviderContext = createContext<ThemeProviderState | undefined>(undef
 export function ThemeProvider({
   children,
   defaultTheme = "theme-teal",
-  storageKey = "core-diary-theme",
+  storageKey = "personal-diary-theme",
 }: {
   children: ReactNode;
   defaultTheme?: Theme;

@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -122,7 +123,7 @@ export default function SignupPage() {
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-headline">Create an Account</CardTitle>
           <CardDescription>
-            Join Core Diary to start your personal journal.
+            Join Personal Diary to start your personal journal.
           </CardDescription>
         </CardHeader>
         <CardContent>
